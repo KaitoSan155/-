@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кайто · VTuber</title>
+    <!-- Font Awesome 6 (бесплатные иконки) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 30%, #191e30, #0c0f1a);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.2rem;
+        }
+
+        .vtuber-card {
+            max-width: 750px;
+            width: 100%;
+            background: rgba(18, 22, 45, 0.9);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(90, 140, 255, 0.35);
+            border-radius: 3.5rem 3.5rem 2.8rem 2.8rem;
+            box-shadow: 0 35px 70px -10px #000000cc, 0 0 0 2px #273459 inset;
+            padding: 2.2rem 2.2rem 2.8rem;
+            transition: 0.25s;
+        }
+
+        /* Аватарка — локальный файл */
+        .avatar-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .avatar-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #618eff;
+            box-shadow: 0 20px 35px -5px #1d2b5f, 0 0 30px #3d6eff;
+            background: #20294e;
+            transition: 0.3s ease;
+        }
+
+        .avatar-img:hover {
+            transform: scale(1.02) rotate(0.8deg);
+            border-color: #aec6ff;
+        }
+
+        .vtuber-name {
+            font-size: 3.2rem;
+            font-weight: 800;
+            background: linear-gradient(145deg, #ffffff, #b7d0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px #3156b0;
+            margin-top: 0.3rem;
+            line-height: 1.2;
+        }
+
+        .vtuber-tagline {
+            background: #1f274acc;
+            border-radius: 60px;
+            padding: 0.45rem 1.6rem;
+            color: #cadaff;
+            border: 1px solid #4b67b0;
+            font-weight: 500;
+            font-size: 1.2rem; /* чуть увеличил для читаемости */
+            backdrop-filter: blur(5px);
+            margin: 0.2rem 0 0.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* сетка ссылок */
+        .links-section {
+            margin: 2rem 0 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #0f162ed9;
+            border: 1px solid #314b8a;
+            border-radius: 80px;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            color: #f0f5ff;
+            font-weight: 550;
+            font-size: 1.25rem;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 7px 0 #080c1c;
+            transition: all 0.15s ease;
+        }
+
+        .link-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 0 #080c1c, 0 0 25px #4065d5;
+            border-color: #7b9eff;
+            background: #1a254a;
+        }
+
+        .link-btn i:first-child {
+            font-size: 2rem;
+            width: 2.5rem;
+            text-align: center;
+            margin-right: 1rem;
+        }
+
+        .link-btn span {
+            flex: 1;
+        }
+
+        .link-btn .arrow {
+            font-size: 1.5rem;
+            opacity: 0.7;
+        }
+
+        .link-btn:hover .arrow {
+            transform: translateX(8px);
+            opacity: 1;
+            color: #ffffff;
+        }
+
+        /* индивидуальные цвета иконок */
+        .tg i { color: #2a9df4; }
+        .yt i { color: #ff4d4d; }
+        .tt i { color: #2ecccf; text-shadow: 2px 2px 0 #e62b6b; }
+        .tw i { color: #a970ff; }
+        .donate i { color: #fdb45e; }
+        .steam i { color: #2a80e9; }
+        .sprint i { color: #cbb3ff; }
+
+        /* разделители */
+        .category-title {
+            color: #9eb2f0;
+            text-transform: uppercase;
+            font-weight: 500;
+            letter-spacing: 4px;
+            font-size: 0.9rem;
+            margin: 1.5rem 0 0.5rem 0.8rem;
+            border-left: 7px solid #4f71cf;
+            padding-left: 1.2rem;
+        }
+
+        /* специальный блок для команды (он же ссылка) */
+        .sprint-special {
+            background: #192045f2;
+            border-radius: 70px;
+            padding: 0.9rem 2rem;
+            border: 1px solid #6a80cf;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 0.5rem 0 0.8rem;
+            transition: 0.2s;
+            backdrop-filter: blur(5px);
+        }
+
+        .sprint-special a {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            text-decoration: none;
+            color: #edf2ff;
+            font-size: 1.25rem;
+            font-weight: 550;
+        }
+
+        .sprint-special i:first-child {
+            font-size: 2.2rem;
+            width: 2.8rem;
+            color: #b1c8ff;
+            margin-right: 0.8rem;
+        }
+
+        .sprint-special:hover {
+            background: #232e60;
+            border-color: #a7bbff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 0 #0d1230;
+        }
+
+        .sprint-special .arrow {
+            margin-left: auto;
+            font-size: 1.4rem;
+            opacity: 0.8;
+        }
+
+        .footer-credit {
+            text-align: center;
+            color: #6b7fb3;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            border-top: 2px dotted #33487a;
+            padding-top: 1.5rem;
+        }
+
+        .footer-credit i {
+            color: #6585d9;
+        }
+    </style>
+</head>
+<body>
+    <div class="vtuber-card">
+
+        <!-- Блок аватарки с прямым путём к локальному файлу (путь скрыт от глаз) -->
+        <div class="avatar-wrapper">
+            <img class="avatar-img" 
+                 src="file:///C:/Users/Никита/Downloads/photo_2026-02-21_05-35-09.jpg" 
+                 alt="Kaito VTuber avatar"
+                 onerror="this.onerror=null; this.src='https://placehold.co/400x400/1e274a/9bb7ff?text=Kaito';">
+            <div class="vtuber-name">Kaito</div>
+            <!-- Тэг изменён на KaitoSanVTube (было "виртуальный самурай") -->
+            <div class="vtuber-tagline">KaitoSanVTube</div>
+            <!-- Строка с путём к файлу ПОЛНОСТЬЮ УДАЛЕНА -->
+        </div>
+
+        <!-- Категория: Соцсети и стриминг -->
+        <div class="category-title"><i class="fas fa-bolt" style="margin-right: 10px;"></i> ОСНОВНЫЕ ПЛОЩАДКИ</div>
+
+        <div class="links-section">
+            <!-- Telegram -->
+            <a href="https://t.me/kaitosanvtube" target="_blank" class="link-btn tg">
+                <i class="fab fa-telegram-plane"></i>
+                <span>Telegram / kaitosanvtube</span>
+                <i class="fas fa-chevron-right arrow"></i>
+            </a>
+            <!-- YouTube -->
+            <a href="https://youtube.com/@kaitosan-e3d?si=f4ecHGXPNgdGxV-d" target="_blank" class="link-btn yt">
+                <i class="fab fa-youtube"></i>
+                <span>YouTube / @kaitosan-e3d</span>
+                <i class="fas fa-chevron-right arrow"></i>
+            </a>
+            <!-- TikTok -->
+            <a href="https://www.tiktok.com/@kaitovtuber?_r=1&_t=ZS-9438l0qgDPW" target="_blank" class="link-btn tt">
+                <i class="fab fa-tiktok"></i>
+                <span>TikTok / @kaitovtuber</span>
+                <i class="fas fa-chevron-right arrow"></i>
+            </a>
+            <!-- Twitch -->
+            <a href="https://www.twitch.tv/kaitosanvtube" target="_blank" class="link-btn tw">
+                <i class="fab fa-twitch"></i>
+                <span>Twitch / kaitosanvtube</span>
+                <i class="fas fa-chevron-right arrow"></i>
+            </a>
+        </div>
+
+        <!-- Категория: Поддержка -->
+        <div class="category-title"><i class="fas fa-heart" style="margin-right: 10px; color: #ff9f9f;"></i> ПОДДЕРЖАТЬ КАЙТО</div>
+        <div class="links-section" style="margin-top: -0.2rem;">
+            <!-- DonationAlerts -->
+            <a href="https://www.donationalerts.com/r/kaitovtube" target="_blank" class="link-btn donate">
+                <i class="fas fa-donate"></i>
+                <span>DonationAlerts / kaitovtube</span>
+                <i class="fas fa-chevron-right arrow"></i>
+            </a>
+        </div>
+
+        <!-- Категория: КОМАНДА И ИГРЫ -->
+        <div class="category-title"><i class="fas fa-users" style="margin-right: 10px;"></i> КОМАНДА · STEAM</div>
+
+        <!-- Sprint Shadows (особый блок, но тоже ссылка) -->
+        <div class="sprint-special">
+            <a href="https://t.me/SprintShadowStarts" target="_blank">
+                <i class="fab fa-telegram"></i>
+                <span><strong>Sprint Shadows</strong> — основной канал команды</span>
+                <i class="fas fa-external-link-alt arrow" style="margin-left: auto;"></i>
+            </a>
+        </div>
+
+        <!-- Steam профиль (в виде обычной ссылки, но можно и в links-section) -->
+        <div class="links-section" style="margin-top: 0.3rem;">
+            <a href="https://steamcommunity.com/profiles/76561199768456205" target="_blank" class="link-btn steam">
+                <i class="fab fa-steam"></i>
+                <span>Steam / Kaito (профиль)</span>
+                <i class="fas fa-chevron-right arrow"></i>
+            </a>
+        </div>
+
+        <!-- Повтор команды не нужен, но можно добавить маленькую подпись, что все ссылки собраны -->
+        <div class="footer-credit">
+            <i class="fas fa-crown"></i>  Кайто · присоединяйся к трансляциям  <i class="fas fa-crown"></i>
+            <div style="margin-top: 8px; font-size: 0.8rem; opacity: 0.7;">
+                ✦ все ссылки активны ✦ vtuber с 2026 ✦
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // небольшой хелпер
+            console.log("Страница Кайто загружена. Путь к аватарке скрыт.");
+        })();
+    </script>
+</body>
+</html>
